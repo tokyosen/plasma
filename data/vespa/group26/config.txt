@@ -1,0 +1,2 @@
+pressure: 9e-3 mbar
+filament: 6.2 A 9.09V

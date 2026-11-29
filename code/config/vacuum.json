@@ -1,0 +1,38 @@
+{
+  "step": "A",
+  "title": "A) Vacuum - outgassing flux and effective pumping speed",
+  "data": {
+    "file": "data/plasma_turbo0ff.xlsx",
+    "sheet": null,
+    "block": "switch_off"
+  },
+  "parameters": {
+    "chamber_length_m": 0.8,
+    "chamber_diameter_m": 0.4,
+    "volume_l": null,
+    "nominal_pump_speed_l_s": 33.0
+  },
+  "analysis": {
+    "growth": {
+      "fit_range_s": [
+        150.0,
+        800.0
+      ],
+      "outlier_window": 5,
+      "outlier_decades": 0.6
+    },
+    "decay": {
+      "file": "data/plasma_turbo0ff.xlsx",
+      "sheet": null,
+      "fit_range_s": [
+        0.0,
+        60.0
+      ],
+      "time_offset_s": 0.0,
+      "outlier_window": 5,
+      "outlier_decades": 0.6,
+      "block": "switch_on"
+    }
+  },
+  "output": "code/output/A_vacuum"
+}

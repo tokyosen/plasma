@@ -1,0 +1,185 @@
+{
+  "step": "E",
+  "title": "E) Langmuir probes - plasma parameters",
+  "parameters": {
+    "neutral_temperature_k": 300.0
+  },
+  "measurements": [
+    {
+      "label": "30 V, right",
+      "condition": {
+        "discharge_voltage_v": 30,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.013,
+      "electron_density_m3": 1.377e+18,
+      "plasma_potential_v": 0.047,
+      "saturation_current_a": 0.0005877,
+      "fit_r": -3.809
+    },
+    {
+      "label": "30 V, left",
+      "condition": {
+        "discharge_voltage_v": 30,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.049,
+      "electron_density_m3": 6.5e+16,
+      "plasma_potential_v": 0.229,
+      "saturation_current_a": 5.335e-05,
+      "fit_r": -5.347
+    },
+    {
+      "label": "40 V, right",
+      "condition": {
+        "discharge_voltage_v": 40,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.017,
+      "electron_density_m3": 3.019e+18,
+      "plasma_potential_v": 0.068,
+      "saturation_current_a": 0.001467,
+      "fit_r": -1.562
+    },
+    {
+      "label": "40 V, left",
+      "condition": {
+        "discharge_voltage_v": 40,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.776,
+      "electron_density_m3": 15000000000000.0,
+      "plasma_potential_v": -5.47,
+      "saturation_current_a": -4.924e-08,
+      "fit_r": -0.107
+    },
+    {
+      "label": "50 V, right",
+      "condition": {
+        "discharge_voltage_v": 50,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.015,
+      "electron_density_m3": 3.208e+18,
+      "plasma_potential_v": 0.063,
+      "saturation_current_a": 0.001442,
+      "fit_r": -2.105
+    },
+    {
+      "label": "50 V, left",
+      "condition": {
+        "discharge_voltage_v": 50,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.583,
+      "electron_density_m3": 7298000000000.0,
+      "plasma_potential_v": -4.607,
+      "saturation_current_a": -2.076e-08,
+      "fit_r": -0.133
+    },
+    {
+      "label": "60 V, right",
+      "condition": {
+        "discharge_voltage_v": 60,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.014,
+      "electron_density_m3": 3.631e+18,
+      "plasma_potential_v": 0.06,
+      "saturation_current_a": 0.001587,
+      "fit_r": -2.163
+    },
+    {
+      "label": "60 V, left",
+      "condition": {
+        "discharge_voltage_v": 60,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.044,
+      "electron_density_m3": 7.776e+16,
+      "plasma_potential_v": 0.177,
+      "saturation_current_a": 6.1e-05,
+      "fit_r": -4.736
+    },
+    {
+      "label": "70 V, right",
+      "condition": {
+        "discharge_voltage_v": 70,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.014,
+      "electron_density_m3": 4.7e+18,
+      "plasma_potential_v": 0.065,
+      "saturation_current_a": 0.002096,
+      "fit_r": -1.898
+    },
+    {
+      "label": "70 V, left",
+      "condition": {
+        "discharge_voltage_v": 70,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.032,
+      "electron_density_m3": 7.978e+16,
+      "plasma_potential_v": 0.115,
+      "saturation_current_a": 5.278e-05,
+      "fit_r": -6.069
+    },
+    {
+      "label": "80 V, right",
+      "condition": {
+        "discharge_voltage_v": 80,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.015,
+      "electron_density_m3": 4.669e+18,
+      "plasma_potential_v": 0.065,
+      "saturation_current_a": 0.002102,
+      "fit_r": -2.116
+    },
+    {
+      "label": "80 V, left",
+      "condition": {
+        "discharge_voltage_v": 80,
+        "position": "left",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "electron_temperature_ev": 0.028,
+      "electron_density_m3": 9.008e+16,
+      "plasma_potential_v": 0.088,
+      "saturation_current_a": 5.576e-05,
+      "fit_r": -6.291
+    }
+  ],
+  "output": "code/output/E_langmuir",
+  "analysis": {
+    "modes": [
+      "right",
+      "left",
+      "both"
+    ]
+  }
+}

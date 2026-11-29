@@ -1,0 +1,18 @@
+{
+  "step": "F",
+  "title": "F) Ion acoustic wave propagation",
+  "data": {
+    "file": "data/ion_acousic_wave_propagation.xlsx",
+    "sheet": null
+  },
+  "parameters": {
+    "ion_mass_kg": 6.6335209e-26,
+    "electron_temperature_ev": 1.163,
+    "neutral_cross_section_m2": 2e-20,
+    "neutral_temperature_k": 300.0
+  },
+  "analysis": {
+    "electron_temperature_result": "code/output/E_langmuir/langmuir.json"
+  },
+  "output": "code/output/F_ion_acoustic"
+}

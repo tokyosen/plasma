@@ -1,0 +1,42 @@
+{
+  "step": "C",
+  "title": "C) DC discharge characteristics and Paschen curve",
+  "data": {
+    "file": "data/current_plasma_on.xlsx",
+    "sheet": null
+  },
+  "paschen": {
+    "file": "data/Paschen_curve.xlsx",
+    "sheet": null,
+    "gap_m": null,
+    "theory": {
+      "enabled": false,
+      "A_per_m_pa": 9.0,
+      "B_v_per_m_pa": 135.0,
+      "gamma": 0.01
+    }
+  },
+  "parameters": {
+    "discharge_voltage_v": 60.0,
+    "filament_diameter_m": 0.00025,
+    "filament_length_m": 0.1,
+    "richardson_coefficient_a_m2_k2": 700000.0,
+    "work_function_ev": 4.55
+  },
+  "analysis": {
+    "filament_scan": {
+      "pressure_mbar": 0.002,
+      "relative_tolerance": 0.15
+    },
+    "pressure_scan": {
+      "filament_current_a": 6.2,
+      "absolute_tolerance_a": 0.05,
+      "exclude_pressures_mbar": [
+        0.0375
+      ]
+    },
+    "ignition_current_ma": 50.0,
+    "temperature_curve": "code/output/B_filament/filament_curve.json"
+  },
+  "output": "code/output/C_discharge"
+}

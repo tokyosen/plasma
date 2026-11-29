@@ -1,0 +1,15 @@
+{
+  "step": "D",
+  "title": "D) RF discharge - resonance curve and RF Paschen curve",
+  "data": {
+    "resonance": {
+      "file": "data/RLC_responce.xlsx",
+      "sheet": null
+    },
+    "paschen": {
+      "file": "data/RF_heating.xlsx",
+      "sheet": null
+    }
+  },
+  "output": "code/output/D_rf"
+}

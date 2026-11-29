@@ -1,0 +1,20 @@
+{
+  "step": "B",
+  "title": "B) Filament voltage-current characteristics and temperature",
+  "data": {
+    "file": "data/current.xlsx",
+    "sheet": null,
+    "series": "ramp_up"
+  },
+  "parameters": {
+    "diameter_m": 0.00025,
+    "length_m": 0.1,
+    "resistivity_coefficient": 6.2e-11,
+    "resistivity_exponent": 1.2,
+    "emissivity": 0.3,
+    "emissivity_bounds": [0.02, 1.0],
+    "fit_emissivity": true,
+    "stefan_boltzmann": 5.64e-8
+  },
+  "output": "code/output/B_filament"
+}
