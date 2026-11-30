@@ -43,3 +43,4 @@ uv run --python 3.12 --with root --with numpy --with openpyxl python code/main.p
 - `code/output/summary.md` — tables and links to both figure formats
 
 Configurations are in `code/config/`, one JSON file per step.
+

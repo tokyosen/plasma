@@ -159,7 +159,8 @@ def _resonance(settings, root, output, result):
 def _rf_paschen(settings, root, output, result, prior):
     data = read.read_rf_paschen(root / settings["file"], settings.get("sheet"))
     pressure = np.asarray(data["pressure_mbar"], dtype=float)
-    voltage = np.asarray(data["voltage_vpp"], dtype=float)
+    gain = float(settings.get("voltage_gain", 1.0))
+    voltage = np.asarray(data["voltage_vpp"], dtype=float) * gain / 2.0
     order = np.argsort(pressure)
     pressure = pressure[order]
     voltage = voltage[order]
@@ -173,8 +174,9 @@ def _rf_paschen(settings, root, output, result, prior):
     result["values"].extend(
         [
             value("RF Paschen points", int(pressure.size), ""),
+            value("RF electrode voltage gain", gain, ""),
             value("RF Paschen minimum pressure", minimum_pressure, "mbar"),
-            value("RF Paschen minimum voltage", minimum_voltage, "V pp"),
+            value("RF Paschen minimum voltage", minimum_voltage, "V", "amplitude"),
         ]
     )
 
@@ -183,7 +185,7 @@ def _rf_paschen(settings, root, output, result, prior):
     curve = plotting.graph(
         pressure,
         voltage,
-        title="RF Paschen curve;argon pressure [mbar];breakdown voltage [V pp]",
+        title="RF Paschen curve;argon pressure [mbar];breakdown voltage [V]",
         color=plotting.PALETTE[3],
         marker=21,
         line=True,
@@ -193,7 +195,7 @@ def _rf_paschen(settings, root, output, result, prior):
         curve,
         None,
         None,
-        float(np.min(voltage)) * 0.92,
+        float(np.min(voltage)) * 0.82,
         float(np.max(voltage)) * 1.08,
     )
     curve.Draw("APL")
@@ -227,15 +229,15 @@ def _rf_paschen(settings, root, output, result, prior):
     result["tables"].append(
         table(
             "RF Paschen curve",
-            ["p [mbar]", "V pp [V]"],
+            ["p [mbar]", "amplitude [V]"],
             zip(pressure.tolist(), voltage.tolist()),
         )
     )
     result["series"]["paschen_rf"] = {
         "pressure_mbar": pressure.tolist(),
-        "voltage_vpp": voltage.tolist(),
+        "voltage_amplitude_v": voltage.tolist(),
         "minimum_pressure_mbar": minimum_pressure,
-        "minimum_voltage_vpp": minimum_voltage,
+        "minimum_voltage_amplitude_v": minimum_voltage,
     }
 
     dc_paschen = (prior.get("C") or {}).get("series", {}).get("paschen")
@@ -296,9 +298,9 @@ def _rf_paschen(settings, root, output, result, prior):
     )
     rf_line.Draw()
     legend = plotting.legend(
-        [(dc_graph, "DC", "PL"), (rf_graph, "RF (peak-to-peak)", "PL")],
+        [(dc_graph, "DC", "PL"), (rf_graph, "RF (amplitude)", "PL")],
         x1=0.17,
-        y2=0.40,
+        y2=0.78,
     )
     legend.Draw()
     result["figures"].append(plotting.save(canvas, output / "D3_paschen_comparison.png"))

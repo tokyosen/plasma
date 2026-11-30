@@ -149,8 +149,9 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 | peak-to-peak voltage at resonance | 8.88 | V |  |
 | Lorentzian fit R2 | 0.9888 |  |  |
 | RF Paschen points | 12 |  |  |
+| RF electrode voltage gain | 10 |  |  |
 | RF Paschen minimum pressure | 0.05 | mbar |  |
-| RF Paschen minimum voltage | 3.36 | V pp |  |
+| RF Paschen minimum voltage | 16.8 | V | amplitude |
 | DC Paschen minimum pressure | 0.009 | mbar |  |
 | RF/DC minimum pressure ratio | 5.556 |  |  |
 
@@ -180,20 +181,20 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 
 **RF Paschen curve**
 
-| p [mbar] | V pp [V] |
+| p [mbar] | amplitude [V] |
 |---|---|
-| 0.003 | 5.44 |
-| 0.005 | 5.52 |
-| 0.0058 | 5.82 |
-| 0.01 | 4.48 |
-| 0.02 | 3.76 |
-| 0.03 | 3.6 |
-| 0.05 | 3.36 |
-| 0.06 | 3.44 |
-| 0.08 | 3.44 |
-| 0.1 | 3.52 |
-| 0.5 | 4 |
-| 1 | 4.8 |
+| 0.003 | 27.2 |
+| 0.005 | 27.6 |
+| 0.0058 | 29.1 |
+| 0.01 | 22.4 |
+| 0.02 | 18.8 |
+| 0.03 | 18 |
+| 0.05 | 16.8 |
+| 0.06 | 17.2 |
+| 0.08 | 17.2 |
+| 0.1 | 17.6 |
+| 0.5 | 20 |
+| 1 | 24 |
 
 ![D1_resonance](D_rf/D1_resonance.png)
 

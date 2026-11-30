@@ -8,7 +8,8 @@
     },
     "paschen": {
       "file": "data/RF_heating.xlsx",
-      "sheet": null
+      "sheet": null,
+      "voltage_gain": 10.0
     }
   },
   "output": "code/output/D_rf"
