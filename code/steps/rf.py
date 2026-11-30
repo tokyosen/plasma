@@ -298,7 +298,7 @@ def _rf_paschen(settings, root, output, result, prior):
     legend = plotting.legend(
         [(dc_graph, "DC", "PL"), (rf_graph, "RF (peak-to-peak)", "PL")],
         x1=0.17,
-        y2=0.30,
+        y2=0.40,
     )
     legend.Draw()
     result["figures"].append(plotting.save(canvas, output / "D3_paschen_comparison.png"))
