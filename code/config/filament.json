@@ -1,6 +1,6 @@
 {
   "step": "B",
-  "title": "B) Filament voltage-current characteristics and temperature",
+  "title": "B) Filament voltage-current characteristics, temperature and thermionic emission",
   "data": {
     "file": "data/current.xlsx",
     "sheet": null,
@@ -14,7 +14,9 @@
     "emissivity": 0.3,
     "emissivity_bounds": [0.02, 1.0],
     "fit_emissivity": true,
-    "stefan_boltzmann": 5.64e-8
+    "stefan_boltzmann": 5.64e-8,
+    "richardson_coefficient_a_m2_k2": 700000.0,
+    "work_function_ev": 4.55
   },
   "output": "code/output/B_filament"
 }

@@ -10,7 +10,9 @@ import read
 from common import ensure_dir, new_result, value
 
 STEP = "B"
-TITLE = "B) Filament voltage-current characteristics and temperature"
+TITLE = "B) Filament voltage-current characteristics, temperature and thermionic emission"
+
+EMISSION_TEMPERATURE_MIN_K = 1400.0
 
 
 def filament_temperature(current, emissivity, parameters):
@@ -32,6 +34,15 @@ def filament_voltage(current, emissivity, parameters):
     length = float(parameters["length_m"])
     temperature = filament_temperature(current, emissivity, parameters)
     return coefficient * temperature**exponent * length / (np.pi * radius**2) * current
+
+
+def thermionic_current_density(temperature, coefficient, work_function_ev):
+    temperature = np.asarray(temperature, dtype=float)
+    charge = 1.602176634e-19
+    boltzmann = 1.380649e-23
+    return coefficient * temperature**2 * np.exp(
+        -work_function_ev * charge / (boltzmann * temperature)
+    )
 
 
 def _fit_emissivity(current, voltage, parameters, result):
@@ -84,6 +95,11 @@ def run(cfg, root, prior):
     temperature = filament_temperature(current, emissivity, parameters)
     resistance = voltage / current
     relative_residual = (model_voltage - voltage) / voltage
+    emission_coefficient = float(parameters["richardson_coefficient_a_m2_k2"])
+    work_function = float(parameters["work_function_ev"])
+    emission = thermionic_current_density(
+        temperature, emission_coefficient, work_function
+    )
 
     result["values"].extend(
         [
@@ -97,6 +113,13 @@ def run(cfg, root, prior):
             value("temperature at maximum current", float(temperature[-1]), "K"),
             value("resistance at maximum current", float(resistance[-1]), "ohm"),
             value("maximum filament power", float(voltage[-1] * current[-1]), "W"),
+            value("work function", work_function, "eV"),
+            value("Richardson constant", emission_coefficient, "A m-2 K-2"),
+            value(
+                "emission current density at maximum temperature",
+                float(emission[-1]),
+                "A m-2",
+            ),
         ]
     )
 
@@ -164,16 +187,71 @@ def run(cfg, root, prior):
     )
     legend.Draw()
     note = plotting.note(
-        [f"T at {current[-1]:g} A = {temperature[-1]:.0f} K"],
+        [
+            "T = [I^{2}#rho_{0}/(2#pi^{2}r^{3}#epsilon#alpha)]^{1/2.8}",
+            f"T at {current[-1]:g} A = {temperature[-1]:.0f} K",
+        ],
         position="lower right",
     )
     note.Draw()
     result["figures"].append(plotting.save(canvas, output / "B2_filament_temperature.png"))
 
+    emission_grid = thermionic_current_density(
+        temperature_grid, emission_coefficient, work_function
+    )
+    emission_mask = temperature_grid >= EMISSION_TEMPERATURE_MIN_K
+    point_mask = temperature >= EMISSION_TEMPERATURE_MIN_K
+    plot_temperature = temperature_grid[emission_mask]
+    plot_emission = emission_grid[emission_mask]
+    canvas = plotting.canvas("c_thermionic_emission")
+    canvas.SetLogy(1)
+    model_curve = plotting.graph(
+        plot_temperature,
+        plot_emission,
+        title="Thermionic emission current density;filament temperature [K];#it{J} [A m^{-2}]",
+        color=plotting.PALETTE[0],
+        line=True,
+        name="richardson_curve",
+    )
+    plotting.set_range(
+        model_curve,
+        float(plot_temperature.min()) * 0.98,
+        float(plot_temperature.max()) * 1.02,
+        float(np.min(plot_emission)) * 0.6,
+        float(np.max(plot_emission)) * 1.6,
+    )
+    model_curve.Draw("AL")
+    measured = plotting.graph(
+        temperature[point_mask],
+        emission[point_mask],
+        color=plotting.PALETTE[1],
+        line=False,
+        name="emission_points",
+    )
+    measured.Draw("P SAME")
+    legend = plotting.legend(
+        [(model_curve, "Richardson-Dushman", "L"), (measured, "operating points", "P")],
+        x1=0.17,
+        y2=0.86,
+    )
+    legend.Draw()
+    note = plotting.note(
+        [
+            "J(T) = A T^{2} exp(-e#Phi/(kT))",
+            f"Phi = {work_function:.2f} eV",
+            f"A = {emission_coefficient:.1e} A m^-2 K^-2",
+            f"J({temperature[-1]:.0f} K) = {emission[-1]:.2e} A m^-2",
+        ],
+        position="lower right",
+    )
+    note.Draw()
+    result["figures"].append(plotting.save(canvas, output / "B3_thermionic_emission.png"))
+
     curve = {
         "current_a": current.tolist(),
         "voltage_v": voltage.tolist(),
         "temperature_k": temperature.tolist(),
+        "thermionic_current_density_a_m2": emission.tolist(),
         "model_voltage_v": model_voltage.tolist(),
         "emissivity": emissivity,
         "geometry": {

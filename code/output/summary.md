@@ -36,7 +36,7 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 
 - F0 from the pump-down phase (2.018e-03 mbar L/s) differs from the growth value (4.577e-05 mbar L/s) by a factor 44.1; the limit pressure is not set by the outgassing load alone
 
-## B) Filament voltage-current characteristics and temperature
+## B) Filament voltage-current characteristics, temperature and thermionic emission
 
 | quantity | value | unit | note |
 |---|---|---|---|
@@ -50,6 +50,9 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 | temperature at maximum current | 2302 | K |  |
 | resistance at maximum current | 1.426 | ohm |  |
 | maximum filament power | 60.25 | W |  |
+| work function | 4.55 | eV |  |
+| Richardson constant | 7.000e+05 | A m-2 K-2 |  |
+| emission current density at maximum temperature | 406.3 | A m-2 |  |
 
 ![B1_filament_vi](B_filament/B1_filament_vi.png)
 
@@ -58,6 +61,10 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 ![B2_filament_temperature](B_filament/B2_filament_temperature.png)
 
 [ROOT canvas](B_filament/B2_filament_temperature.root)
+
+![B3_thermionic_emission](B_filament/B3_thermionic_emission.png)
+
+[ROOT canvas](B_filament/B3_thermionic_emission.root)
 
 ## C) DC discharge characteristics and Paschen curve
 
