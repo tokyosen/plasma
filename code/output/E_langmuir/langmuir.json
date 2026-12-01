@@ -1,22 +1,8 @@
 {
   "median_temperature_ev": 0.0225,
-  "median_density_m3": 7.3354e+17,
-  "median_ionization_fraction": 0.0033558315263924055,
+  "median_density_m3": 6.7004e+17,
+  "median_ionization_fraction": 0.0030670954660724473,
   "measurements": [
-    {
-      "label": "30 V, right",
-      "condition": {
-        "discharge_voltage_v": 30,
-        "position": "right",
-        "pressure_mbar": 0.009,
-        "filament_current_a": 6.2
-      },
-      "temperature_ev": 0.013,
-      "density_m3": 1.377e+18,
-      "plasma_potential_v": 0.047,
-      "neutral_density_m3": 2.1728911548119758e+20,
-      "ionization_fraction": 0.0062972719708756335
-    },
     {
       "label": "30 V, left",
       "condition": {
@@ -25,17 +11,31 @@
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
-      "temperature_ev": 0.049,
-      "density_m3": 6.5e+16,
-      "plasma_potential_v": 0.229,
+      "temperature_ev": 0.01,
+      "density_m3": 1.25e+18,
+      "plasma_potential_v": 0.038,
       "neutral_density_m3": 2.1728911548119758e+20,
-      "ionization_fraction": 0.00029905115831875236
+      "ionization_fraction": 0.005719799850235717
     },
     {
-      "label": "40 V, right",
+      "label": "30 V, right",
+      "condition": {
+        "discharge_voltage_v": 30,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "temperature_ev": 0.057,
+      "density_m3": 6.77e+16,
+      "plasma_potential_v": 0.268,
+      "neutral_density_m3": 2.1728911548119758e+20,
+      "ionization_fraction": 0.00031146941424459905
+    },
+    {
+      "label": "40 V, left",
       "condition": {
         "discharge_voltage_v": 40,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -46,32 +46,18 @@
       "ionization_fraction": 0.013703535130360005
     },
     {
-      "label": "40 V, left",
+      "label": "40 V, right",
       "condition": {
         "discharge_voltage_v": 40,
-        "position": "left",
-        "pressure_mbar": 0.009,
-        "filament_current_a": 6.2
-      },
-      "temperature_ev": 0.776,
-      "density_m3": 15000000000000.0,
-      "plasma_potential_v": -5.47,
-      "neutral_density_m3": 2.1728911548119758e+20,
-      "ionization_fraction": 6.903244523452118e-08
-    },
-    {
-      "label": "50 V, right",
-      "condition": {
-        "discharge_voltage_v": 50,
         "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
-      "temperature_ev": 0.015,
-      "density_m3": 3.208e+18,
-      "plasma_potential_v": 0.063,
+      "temperature_ev": 0.047,
+      "density_m3": 6.841e+16,
+      "plasma_potential_v": 0.204,
       "neutral_density_m3": 2.1728911548119758e+20,
-      "ionization_fraction": 0.014548943159637638
+      "ionization_fraction": 0.0003147349043864496
     },
     {
       "label": "50 V, left",
@@ -81,17 +67,31 @@
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
-      "temperature_ev": 0.583,
-      "density_m3": 7298000000000.0,
-      "plasma_potential_v": -4.607,
+      "temperature_ev": 0.016,
+      "density_m3": 3.619e+18,
+      "plasma_potential_v": 0.064,
       "neutral_density_m3": 2.1728911548119758e+20,
-      "ionization_fraction": 3.3586586878607816e-08
+      "ionization_fraction": 0.016382376863415996
     },
     {
-      "label": "60 V, right",
+      "label": "50 V, right",
+      "condition": {
+        "discharge_voltage_v": 50,
+        "position": "right",
+        "pressure_mbar": 0.009,
+        "filament_current_a": 6.2
+      },
+      "temperature_ev": 0.043,
+      "density_m3": 7.032e+16,
+      "plasma_potential_v": 0.179,
+      "neutral_density_m3": 2.1728911548119758e+20,
+      "ionization_fraction": 0.00032351942690835223
+    },
+    {
+      "label": "60 V, left",
       "condition": {
         "discharge_voltage_v": 60,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -102,10 +102,10 @@
       "ionization_fraction": 0.016435805277808815
     },
     {
-      "label": "60 V, left",
+      "label": "60 V, right",
       "condition": {
         "discharge_voltage_v": 60,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -116,10 +116,10 @@
       "ionization_fraction": 0.0003577361998136018
     },
     {
-      "label": "70 V, right",
+      "label": "70 V, left",
       "condition": {
         "discharge_voltage_v": 70,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -130,10 +130,10 @@
       "ionization_fraction": 0.021172209231123715
     },
     {
-      "label": "70 V, left",
+      "label": "70 V, right",
       "condition": {
         "discharge_voltage_v": 70,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -144,10 +144,10 @@
       "ionization_fraction": 0.00036702583331156037
     },
     {
-      "label": "80 V, right",
+      "label": "80 V, left",
       "condition": {
         "discharge_voltage_v": 80,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -158,10 +158,10 @@
       "ionization_fraction": 0.021035500278409593
     },
     {
-      "label": "80 V, left",
+      "label": "80 V, right",
       "condition": {
         "discharge_voltage_v": 80,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
