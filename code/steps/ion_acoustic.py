@@ -219,10 +219,17 @@ def run(cfg, root, prior):
     legend = plotting.legend(
         [(measured, "measured", "P"), (damping_line, "exponential fit", "L")],
         x1=0.60,
-        y2=0.33,
+        y2=0.86,
     )
     legend.Draw()
-    note = plotting.note([f"L = {damping_length * 100:.1f} cm"], position="lower left")
+    note = plotting.note(
+        [
+            "A(x) = A_{0} exp(-x/#delta)",
+            f"#delta = -x/ln(A/A_{{0}}) = {damping_length * 100:.1f} cm",
+            f"#nu_{{e0}} = 2c_{{s}}/#delta = {damping_rate:.1e} s^{{-1}}",
+        ],
+        position="lower left",
+    )
     note.Draw()
     result["figures"].append(plotting.save(canvas, output / "F2_damping.png"))
 
