@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import ROOT
 
 import plotting
 from common import ensure_dir, new_result, table, value
@@ -305,6 +306,133 @@ def _condition_figures(records, key, output, counter, series_key=None, suffix=""
     return paths, counter
 
 
+def _both_panel(records, output):
+    selected = [
+        record
+        for record in records
+        if str(record["condition"].get("position")) in ("left", "right")
+        and record["condition"].get("discharge_voltage_v") is not None
+    ]
+    if not selected:
+        return None
+
+    canvas = plotting.canvas("c_E_summary")
+    canvas.Divide(2, 2, 0.004, 0.004)
+    keep = []
+    panels = [
+        (
+            "temperature",
+            "Electron temperature",
+            lambda record: record["temperature_ev"],
+            r"#it{T}_{e} [eV]",
+            False,
+            0.42,
+        ),
+        (
+            "density",
+            "Electron density",
+            lambda record: record["density_m3"],
+            r"#it{n}_{e} [m^{-3}]",
+            True,
+            0.50,
+        ),
+        (
+            "potential",
+            "Plasma potential",
+            lambda record: record["plasma_potential_v"],
+            r"#it{V}_{p} [V]",
+            False,
+            0.84,
+        ),
+        (
+            "ionization",
+            "Ionization fraction",
+            lambda record: record["ionization_fraction"],
+            r"#it{f}",
+            True,
+            0.45,
+        ),
+    ]
+    positions = (
+        ("left", plotting.PALETTE[0], 20),
+        ("right", plotting.PALETTE[1], 21),
+    )
+    ROOT.gStyle.SetTitleSize(0.036, "t")
+    for index, (slug, label, getter, ylabel, log_y, legend_y) in enumerate(panels, 1):
+        pad = canvas.cd(index)
+        pad.SetLeftMargin(0.19)
+        pad.SetRightMargin(0.06)
+        pad.SetTopMargin(0.14)
+        pad.SetBottomMargin(0.17 if index <= 2 else 0.19)
+        if log_y:
+            pad.SetLogy(1)
+        graphs = []
+        xs_all = []
+        ys_all = []
+        for side, color, marker in positions:
+            subset = sorted(
+                (
+                    record
+                    for record in selected
+                    if str(record["condition"].get("position")) == side
+                ),
+                key=lambda record: float(record["condition"]["discharge_voltage_v"]),
+            )
+            xs = []
+            ys = []
+            for record in subset:
+                y = getter(record)
+                if y is None:
+                    continue
+                xs.append(float(record["condition"]["discharge_voltage_v"]))
+                ys.append(float(y))
+            if not xs:
+                continue
+            graph = plotting.graph(
+                xs,
+                ys,
+                color=color,
+                marker=marker,
+                line=True,
+                name=f"E_summary_{slug}_{side}",
+            )
+            keep.append(graph)
+            graphs.append((graph, side.capitalize()))
+            xs_all.extend(xs)
+            ys_all.extend(ys)
+        if not graphs:
+            continue
+        xmin = float(min(xs_all)) - 3.0
+        xmax = float(max(xs_all)) + 3.0
+        if log_y:
+            ymin = float(min(ys_all)) * 0.5
+            ymax = float(max(ys_all)) * 2.0
+        else:
+            span = float(max(ys_all) - min(ys_all))
+            ymin = float(min(ys_all)) - 0.12 * span
+            ymax = float(max(ys_all)) + 0.18 * span
+        first = graphs[0][0]
+        first.SetTitle(
+            f"({chr(96 + index)}) {label} vs discharge voltage (both probes);"
+            f"discharge voltage [V];{ylabel}"
+        )
+        plotting.set_range(first, xmin, xmax, ymin, ymax)
+        first.Draw("APL")
+        for graph, _ in graphs[1:]:
+            graph.Draw("PL SAME")
+        legend = plotting.legend(
+            [(graph, name, "PL") for graph, name in graphs],
+            x1=0.55,
+            y2=legend_y,
+            text_size=0.036,
+        )
+        legend.Draw()
+        keep.append(legend)
+    saved = plotting.save(canvas, output / "E5_plasma_parameters_both.png")
+    ROOT.gStyle.SetTitleSize(0.048, "t")
+    return saved
+
+
 def run(cfg, root, prior):
     result = new_result(STEP, TITLE)
     measurements = cfg.get("measurements", [])
@@ -451,6 +579,11 @@ def run(cfg, root, prior):
                 mode if series_key else "",
             )
             result["figures"].extend(paths)
+
+    if series_key:
+        panel = _both_panel(records, output)
+        if panel is not None:
+            result["figures"].append(panel)
 
     series = {
         "median_temperature_ev": float(np.median(temperatures)),

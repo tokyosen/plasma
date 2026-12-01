@@ -4,10 +4,10 @@
   "median_ionization_fraction": 0.0030670954660724473,
   "measurements": [
     {
-      "label": "30 V, left",
+      "label": "30 V, right",
       "condition": {
         "discharge_voltage_v": 30,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -18,10 +18,10 @@
       "ionization_fraction": 0.005719799850235717
     },
     {
-      "label": "30 V, right",
+      "label": "30 V, left",
       "condition": {
         "discharge_voltage_v": 30,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -32,10 +32,10 @@
       "ionization_fraction": 0.00031146941424459905
     },
     {
-      "label": "40 V, left",
+      "label": "40 V, right",
       "condition": {
         "discharge_voltage_v": 40,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -46,10 +46,10 @@
       "ionization_fraction": 0.013703535130360005
     },
     {
-      "label": "40 V, right",
+      "label": "40 V, left",
       "condition": {
         "discharge_voltage_v": 40,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -60,10 +60,10 @@
       "ionization_fraction": 0.0003147349043864496
     },
     {
-      "label": "50 V, left",
+      "label": "50 V, right",
       "condition": {
         "discharge_voltage_v": 50,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -74,10 +74,10 @@
       "ionization_fraction": 0.016382376863415996
     },
     {
-      "label": "50 V, right",
+      "label": "50 V, left",
       "condition": {
         "discharge_voltage_v": 50,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -88,10 +88,10 @@
       "ionization_fraction": 0.00032351942690835223
     },
     {
-      "label": "60 V, left",
+      "label": "60 V, right",
       "condition": {
         "discharge_voltage_v": 60,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -102,10 +102,10 @@
       "ionization_fraction": 0.016435805277808815
     },
     {
-      "label": "60 V, right",
+      "label": "60 V, left",
       "condition": {
         "discharge_voltage_v": 60,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -116,10 +116,10 @@
       "ionization_fraction": 0.0003577361998136018
     },
     {
-      "label": "70 V, left",
+      "label": "70 V, right",
       "condition": {
         "discharge_voltage_v": 70,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -130,10 +130,10 @@
       "ionization_fraction": 0.021172209231123715
     },
     {
-      "label": "70 V, right",
+      "label": "70 V, left",
       "condition": {
         "discharge_voltage_v": 70,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -144,10 +144,10 @@
       "ionization_fraction": 0.00036702583331156037
     },
     {
-      "label": "80 V, left",
+      "label": "80 V, right",
       "condition": {
         "discharge_voltage_v": 80,
-        "position": "left",
+        "position": "right",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },
@@ -158,10 +158,10 @@
       "ionization_fraction": 0.021035500278409593
     },
     {
-      "label": "80 V, right",
+      "label": "80 V, left",
       "condition": {
         "discharge_voltage_v": 80,
-        "position": "right",
+        "position": "left",
         "pressure_mbar": 0.009,
         "filament_current_a": 6.2
       },

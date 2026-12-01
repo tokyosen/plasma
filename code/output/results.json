@@ -2086,25 +2086,25 @@
         },
         {
           "name": "median T_e (right)",
-          "value": 0.0435,
-          "unit": "eV",
-          "note": ""
-        },
-        {
-          "name": "median n_e (right)",
-          "value": 7.404e+16,
-          "unit": "m-3",
-          "note": ""
-        },
-        {
-          "name": "median T_e (left)",
           "value": 0.014499999999999999,
           "unit": "eV",
           "note": ""
         },
         {
-          "name": "median n_e (left)",
+          "name": "median n_e (right)",
           "value": 3.625e+18,
+          "unit": "m-3",
+          "note": ""
+        },
+        {
+          "name": "median T_e (left)",
+          "value": 0.0435,
+          "unit": "eV",
+          "note": ""
+        },
+        {
+          "name": "median n_e (left)",
+          "value": 7.404e+16,
           "unit": "m-3",
           "note": ""
         },
@@ -2138,9 +2138,9 @@
           ],
           "rows": [
             [
-              "30 V, left",
+              "30 V, right",
               30,
-              "left",
+              "right",
               0.009,
               6.2,
               0.01,
@@ -2150,9 +2150,9 @@
               0.005719799850235717
             ],
             [
-              "30 V, right",
+              "30 V, left",
               30,
-              "right",
+              "left",
               0.009,
               6.2,
               0.057,
@@ -2162,9 +2162,9 @@
               0.00031146941424459905
             ],
             [
-              "40 V, left",
+              "40 V, right",
               40,
-              "left",
+              "right",
               0.009,
               6.2,
               0.017,
@@ -2174,9 +2174,9 @@
               0.013703535130360005
             ],
             [
-              "40 V, right",
+              "40 V, left",
               40,
-              "right",
+              "left",
               0.009,
               6.2,
               0.047,
@@ -2186,9 +2186,9 @@
               0.0003147349043864496
             ],
             [
-              "50 V, left",
+              "50 V, right",
               50,
-              "left",
+              "right",
               0.009,
               6.2,
               0.016,
@@ -2198,9 +2198,9 @@
               0.016382376863415996
             ],
             [
-              "50 V, right",
+              "50 V, left",
               50,
-              "right",
+              "left",
               0.009,
               6.2,
               0.043,
@@ -2210,9 +2210,9 @@
               0.00032351942690835223
             ],
             [
-              "60 V, left",
+              "60 V, right",
               60,
-              "left",
+              "right",
               0.009,
               6.2,
               0.014,
@@ -2222,9 +2222,9 @@
               0.016435805277808815
             ],
             [
-              "60 V, right",
+              "60 V, left",
               60,
-              "right",
+              "left",
               0.009,
               6.2,
               0.044,
@@ -2234,9 +2234,9 @@
               0.0003577361998136018
             ],
             [
-              "70 V, left",
+              "70 V, right",
               70,
-              "left",
+              "right",
               0.009,
               6.2,
               0.014,
@@ -2246,9 +2246,9 @@
               0.021172209231123715
             ],
             [
-              "70 V, right",
+              "70 V, left",
               70,
-              "right",
+              "left",
               0.009,
               6.2,
               0.032,
@@ -2258,9 +2258,9 @@
               0.00036702583331156037
             ],
             [
-              "80 V, left",
+              "80 V, right",
               80,
-              "left",
+              "right",
               0.009,
               6.2,
               0.015,
@@ -2270,9 +2270,9 @@
               0.021035500278409593
             ],
             [
-              "80 V, right",
+              "80 V, left",
               80,
-              "right",
+              "left",
               0.009,
               6.2,
               0.028,
@@ -2296,7 +2296,8 @@
         "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E1_temperature_vs_discharge_voltage_both.png",
         "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E2_density_vs_discharge_voltage_both.png",
         "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E3_potential_vs_discharge_voltage_both.png",
-        "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E4_ionization_vs_discharge_voltage_both.png"
+        "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E4_ionization_vs_discharge_voltage_both.png",
+        "/home/senzhao/Desktop/code/plasma/code/output/E_langmuir/E5_plasma_parameters_both.png"
       ],
       "warnings": [],
       "series": {
@@ -2305,10 +2306,10 @@
         "median_ionization_fraction": 0.0030670954660724473,
         "measurements": [
           {
-            "label": "30 V, left",
+            "label": "30 V, right",
             "condition": {
               "discharge_voltage_v": 30,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2319,10 +2320,10 @@
             "ionization_fraction": 0.005719799850235717
           },
           {
-            "label": "30 V, right",
+            "label": "30 V, left",
             "condition": {
               "discharge_voltage_v": 30,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2333,10 +2334,10 @@
             "ionization_fraction": 0.00031146941424459905
           },
           {
-            "label": "40 V, left",
+            "label": "40 V, right",
             "condition": {
               "discharge_voltage_v": 40,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2347,10 +2348,10 @@
             "ionization_fraction": 0.013703535130360005
           },
           {
-            "label": "40 V, right",
+            "label": "40 V, left",
             "condition": {
               "discharge_voltage_v": 40,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2361,10 +2362,10 @@
             "ionization_fraction": 0.0003147349043864496
           },
           {
-            "label": "50 V, left",
+            "label": "50 V, right",
             "condition": {
               "discharge_voltage_v": 50,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2375,10 +2376,10 @@
             "ionization_fraction": 0.016382376863415996
           },
           {
-            "label": "50 V, right",
+            "label": "50 V, left",
             "condition": {
               "discharge_voltage_v": 50,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2389,10 +2390,10 @@
             "ionization_fraction": 0.00032351942690835223
           },
           {
-            "label": "60 V, left",
+            "label": "60 V, right",
             "condition": {
               "discharge_voltage_v": 60,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2403,10 +2404,10 @@
             "ionization_fraction": 0.016435805277808815
           },
           {
-            "label": "60 V, right",
+            "label": "60 V, left",
             "condition": {
               "discharge_voltage_v": 60,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2417,10 +2418,10 @@
             "ionization_fraction": 0.0003577361998136018
           },
           {
-            "label": "70 V, left",
+            "label": "70 V, right",
             "condition": {
               "discharge_voltage_v": 70,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2431,10 +2432,10 @@
             "ionization_fraction": 0.021172209231123715
           },
           {
-            "label": "70 V, right",
+            "label": "70 V, left",
             "condition": {
               "discharge_voltage_v": 70,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2445,10 +2446,10 @@
             "ionization_fraction": 0.00036702583331156037
           },
           {
-            "label": "80 V, left",
+            "label": "80 V, right",
             "condition": {
               "discharge_voltage_v": 80,
-              "position": "left",
+              "position": "right",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },
@@ -2459,10 +2460,10 @@
             "ionization_fraction": 0.021035500278409593
           },
           {
-            "label": "80 V, right",
+            "label": "80 V, left",
             "condition": {
               "discharge_voltage_v": 80,
-              "position": "right",
+              "position": "left",
               "pressure_mbar": 0.009,
               "filament_current_a": 6.2
             },

@@ -224,10 +224,10 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 | temperature range | 0.010 - 0.057 | eV |  |
 | median electron density | 6.700e+17 | m-3 |  |
 | density range | 6.77e+16 - 4.70e+18 | m-3 |  |
-| median T_e (right) | 0.0435 | eV |  |
-| median n_e (right) | 7.404e+16 | m-3 |  |
-| median T_e (left) | 0.0145 | eV |  |
-| median n_e (left) | 3.625e+18 | m-3 |  |
+| median T_e (right) | 0.0145 | eV |  |
+| median n_e (right) | 3.625e+18 | m-3 |  |
+| median T_e (left) | 0.0435 | eV |  |
+| median n_e (left) | 7.404e+16 | m-3 |  |
 | median ionization fraction | 0.003067 |  |  |
 | ionization fraction range | 3.11e-04 - 2.12e-02 |  |  |
 
@@ -235,18 +235,18 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 
 | label | discharge voltage [V] | position | pressure [mbar] | filament current [A] | T_e [eV] | n_e [m-3] | V_p [V] | n_0 [m-3] | f |
 |---|---|---|---|---|---|---|---|---|---|
-| 30 V, left | 30 | left | 0.009 | 6.2 | 0.01 | 1.250e+18 | 0.038 | 2.173e+20 | 0.00572 |
-| 30 V, right | 30 | right | 0.009 | 6.2 | 0.057 | 6.770e+16 | 0.268 | 2.173e+20 | 3.115e-04 |
-| 40 V, left | 40 | left | 0.009 | 6.2 | 0.017 | 3.019e+18 | 0.068 | 2.173e+20 | 0.0137 |
-| 40 V, right | 40 | right | 0.009 | 6.2 | 0.047 | 6.841e+16 | 0.204 | 2.173e+20 | 3.147e-04 |
-| 50 V, left | 50 | left | 0.009 | 6.2 | 0.016 | 3.619e+18 | 0.064 | 2.173e+20 | 0.01638 |
-| 50 V, right | 50 | right | 0.009 | 6.2 | 0.043 | 7.032e+16 | 0.179 | 2.173e+20 | 3.235e-04 |
-| 60 V, left | 60 | left | 0.009 | 6.2 | 0.014 | 3.631e+18 | 0.06 | 2.173e+20 | 0.01644 |
-| 60 V, right | 60 | right | 0.009 | 6.2 | 0.044 | 7.776e+16 | 0.177 | 2.173e+20 | 3.577e-04 |
-| 70 V, left | 70 | left | 0.009 | 6.2 | 0.014 | 4.700e+18 | 0.065 | 2.173e+20 | 0.02117 |
-| 70 V, right | 70 | right | 0.009 | 6.2 | 0.032 | 7.978e+16 | 0.115 | 2.173e+20 | 3.670e-04 |
-| 80 V, left | 80 | left | 0.009 | 6.2 | 0.015 | 4.669e+18 | 0.065 | 2.173e+20 | 0.02104 |
-| 80 V, right | 80 | right | 0.009 | 6.2 | 0.028 | 9.008e+16 | 0.088 | 2.173e+20 | 4.144e-04 |
+| 30 V, right | 30 | right | 0.009 | 6.2 | 0.01 | 1.250e+18 | 0.038 | 2.173e+20 | 0.00572 |
+| 30 V, left | 30 | left | 0.009 | 6.2 | 0.057 | 6.770e+16 | 0.268 | 2.173e+20 | 3.115e-04 |
+| 40 V, right | 40 | right | 0.009 | 6.2 | 0.017 | 3.019e+18 | 0.068 | 2.173e+20 | 0.0137 |
+| 40 V, left | 40 | left | 0.009 | 6.2 | 0.047 | 6.841e+16 | 0.204 | 2.173e+20 | 3.147e-04 |
+| 50 V, right | 50 | right | 0.009 | 6.2 | 0.016 | 3.619e+18 | 0.064 | 2.173e+20 | 0.01638 |
+| 50 V, left | 50 | left | 0.009 | 6.2 | 0.043 | 7.032e+16 | 0.179 | 2.173e+20 | 3.235e-04 |
+| 60 V, right | 60 | right | 0.009 | 6.2 | 0.014 | 3.631e+18 | 0.06 | 2.173e+20 | 0.01644 |
+| 60 V, left | 60 | left | 0.009 | 6.2 | 0.044 | 7.776e+16 | 0.177 | 2.173e+20 | 3.577e-04 |
+| 70 V, right | 70 | right | 0.009 | 6.2 | 0.014 | 4.700e+18 | 0.065 | 2.173e+20 | 0.02117 |
+| 70 V, left | 70 | left | 0.009 | 6.2 | 0.032 | 7.978e+16 | 0.115 | 2.173e+20 | 3.670e-04 |
+| 80 V, right | 80 | right | 0.009 | 6.2 | 0.015 | 4.669e+18 | 0.065 | 2.173e+20 | 0.02104 |
+| 80 V, left | 80 | left | 0.009 | 6.2 | 0.028 | 9.008e+16 | 0.088 | 2.173e+20 | 4.144e-04 |
 
 ![E1_temperature_vs_discharge_voltage_right](E_langmuir/E1_temperature_vs_discharge_voltage_right.png)
 
@@ -295,6 +295,10 @@ Results produced by `code/main.py` from the configurations in `code/config/`.
 ![E4_ionization_vs_discharge_voltage_both](E_langmuir/E4_ionization_vs_discharge_voltage_both.png)
 
 [ROOT canvas](E_langmuir/E4_ionization_vs_discharge_voltage_both.root)
+
+![E5_plasma_parameters_both](E_langmuir/E5_plasma_parameters_both.png)
+
+[ROOT canvas](E_langmuir/E5_plasma_parameters_both.root)
 
 ## F) Ion acoustic wave propagation
 
