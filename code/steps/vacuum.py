@@ -71,7 +71,7 @@ def _growth_analysis(result, output, time, pressure, volume, settings):
     measured = plotting.graph(
         time[mask],
         pressure[mask],
-        title="Switch-off phase: pressure growth with the chamber isolated;time [s];pressure [mbar]",
+        title=";time [s];pressure [mbar]",
         color=plotting.PALETTE[0],
         line=False,
         name="growth_measured",
@@ -198,7 +198,7 @@ def _decay_analysis(result, output, root, settings, volume, flux_growth, nominal
     measured = plotting.graph(
         time[mask],
         pressure[mask],
-        title="Switch-on phase: pressure decrease with the pump connected;time after switch-on [s];pressure [mbar]",
+        title=";time after switch-on [s];pressure [mbar]",
         color=plotting.PALETTE[0],
         line=False,
         name="decay_measured",
@@ -223,7 +223,7 @@ def _decay_analysis(result, output, root, settings, volume, flux_growth, nominal
             (limit_line, "limit pressure", "L"),
         ],
         x1=0.60,
-        y2=0.92,
+        y2=0.70,
     )
     legend.Draw()
     note = plotting.note(
